@@ -1,0 +1,371 @@
+/* =========================================
+   1. VARIABLES & GLOBAL SETTINGS
+   ========================================= */
+:root {
+    --primary-color: #374785; /* Navy Blue */
+    --accent-color: #F76C6C;  /* Salmon Pink */
+    --secondary-color: #F8E9A1; /* Soft Yellow */
+    --tertiary-color: #A8D0E6; /* Baby Blue */
+    
+    --bg-color: #ECF7FC;      /* Soft baby blue background */
+    --white: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   2. NAVIGATION BAR
+   ========================================= */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: var(--bg-color);
+    box-shadow: 0 2px 10px rgba(55, 71, 133, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    width: 0;
+    height: 3px;
+    background: var(--accent-color);
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.btn-contact {
+    padding: 10px 25px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    transition: var(--transition);
+}
+
+.btn-contact:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(247, 108, 108, 0.3);
+}
+
+/* =========================================
+   3. LAYOUT CONTAINERS (FIXED)
+   ========================================= */
+
+/* Generic Container (Portfolio, Video) - Stacks Top to Bottom */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    flex-grow: 1;
+    animation: fadeIn 1s ease forwards;
+    display: block; /* Ensures top-to-bottom stacking */
+}
+
+/* Biodata Layout - Side by Side */
+.biodata-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr; /* Fixed Sidebar | Flexible Content */
+    gap: 40px;
+    align-items: start;
+}
+
+/* Contact Layout - Side by Side */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    max-width: 1000px;
+}
+
+/* Video Container Width */
+.video-container-width {
+    max-width: 900px;
+    text-align: center;
+}
+
+/* =========================================
+   4. HOMEPAGE
+   ========================================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 90vh;
+    padding: 0 8%;
+    flex-grow: 1;
+}
+
+.hero-text { flex-basis: 50%; animation: slideLeft 1s ease forwards; opacity: 0; animation-fill-mode: forwards; }
+.hero-image { flex-basis: 45%; position: relative; display: flex; justify-content: center; align-items: center; animation: zoomIn 1.2s ease forwards; opacity: 0; }
+
+.hello-tag {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 10px; color: var(--primary-color); }
+.typing-text { color: var(--accent-color); border-right: 3px solid var(--primary-color); padding-right: 5px; animation: blink 0.75s step-end infinite; }
+p.description { font-size: 1.1rem; color: #5d6d8a; margin-bottom: 30px; max-width: 90%; line-height: 1.6; }
+
+.hero-buttons { display: flex; gap: 20px; }
+.btn-primary { padding: 12px 35px; background-color: var(--accent-color); color: var(--white); border-radius: 50px; font-size: 1rem; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(247, 108, 108, 0.3); transition: var(--transition); }
+.btn-primary:hover { transform: translateY(-3px); background-color: #ff8585; box-shadow: 0 8px 20px rgba(247, 108, 108, 0.5); }
+.btn-secondary { padding: 12px 35px; border: 2px solid var(--primary-color); background: transparent; color: var(--primary-color); border-radius: 50px; font-size: 1rem; text-decoration: none; font-weight: 600; transition: var(--transition); }
+.btn-secondary:hover { background-color: var(--primary-color); color: var(--white); }
+
+.blob-bg { position: absolute; width: 420px; height: 420px; background-color: var(--secondary-color); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; z-index: -1; opacity: 0.7; animation: blobFloat 6s ease-in-out infinite; }
+.blob-bg-2 { position: absolute; width: 200px; height: 200px; right: 0; bottom: -20px; background-color: var(--tertiary-color); border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; z-index: -2; animation: blobFloat 8s ease-in-out infinite reverse; }
+.profile-pic { width: 350px; height: 450px; object-fit: cover; border-radius: 20px; box-shadow: 15px 15px 0px var(--tertiary-color); background-color: #fff; border: 5px solid var(--white); }
+
+/* =========================================
+   5. BIODATA CARD
+   ========================================= */
+.profile-card {
+    background-color: var(--white);
+    padding: 0 0 30px 0; /* No top padding for yellow header */
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(55, 71, 133, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Yellow Header Background */
+.profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 120px;
+    background-color: var(--secondary-color);
+    z-index: 0;
+}
+
+.profile-img {
+    width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
+    border: 5px solid var(--white); position: relative; z-index: 1;
+    margin-top: 45px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.profile-name { font-size: 1.5rem; margin-bottom: 5px; color: var(--primary-color); position: relative; z-index: 1; }
+.profile-role { color: var(--accent-color); font-weight: 600; margin-bottom: 20px; display: block; position: relative; z-index: 1; }
+
+.info-list { list-style: none; text-align: left; padding: 0 30px; margin-top: 20px; }
+.info-list li { margin-bottom: 15px; font-size: 0.95rem; display: flex; justify-content: space-between; border-bottom: 1px solid #f0f0f0; padding-bottom: 8px; }
+.info-label { font-weight: 700; color: var(--primary-color); }
+
+/* Skills */
+.skill-item { margin-bottom: 15px; text-align: left; padding: 0 30px; }
+.skill-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; display: block; color: var(--primary-color); }
+.progress-bar { background-color: #eee; border-radius: 10px; height: 8px; width: 100%; overflow: hidden; }
+.progress-fill { height: 100%; background-color: var(--accent-color); border-radius: 10px; }
+.lang-tag { display: inline-block; background-color: var(--tertiary-color); color: var(--primary-color); padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; font-weight: 600; margin: 0 5px 5px 30px; }
+
+/* Right Content */
+.details-section { display: flex; flex-direction: column; gap: 30px; }
+.content-box { background-color: var(--white); padding: 40px; border-radius: 20px; box-shadow: 0 5px 20px rgba(55, 71, 133, 0.05); transition: var(--transition); }
+.content-box:hover { transform: translateY(-5px); }
+
+h2.section-title { color: var(--primary-color); margin-bottom: 25px; display: flex; align-items: center; gap: 15px; font-size: 1.5rem; }
+h2.section-title::after { content: ''; height: 3px; flex-grow: 1; background-color: var(--tertiary-color); border-radius: 2px; }
+
+/* Timetable */
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; border-radius: 10px; overflow: hidden; }
+th, td { padding: 12px 15px; text-align: center; border-bottom: 1px solid #eee; }
+th { background-color: var(--primary-color); color: var(--white); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; }
+tr:nth-child(even) { background-color: #f8fbff; }
+tr:hover { background-color: var(--tertiary-color); color: var(--primary-color); }
+.free-slot { color: #aaa; font-style: italic; }
+
+/* =========================================
+   6. PORTFOLIO & GENERAL
+   ========================================= */
+.page-header { text-align: center; margin-bottom: 50px; }
+.page-header h1 { font-size: 2.5rem; margin-bottom: 10px; color: var(--primary-color); }
+.page-header p { color: #666; max-width: 600px; margin: 0 auto; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px; }
+.project-card { background-color: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(55, 71, 133, 0.05); transition: var(--transition); position: relative; top: 0; }
+.project-card:hover { top: -10px; box-shadow: 0 15px 30px rgba(55, 71, 133, 0.15); }
+.card-image { width: 100%; height: 200px; object-fit: cover; border-bottom: 5px solid var(--secondary-color); }
+.card-content { padding: 25px; }
+.tag { background-color: var(--tertiary-color); color: var(--primary-color); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; display: inline-block; }
+.card-title { font-size: 1.25rem; margin-bottom: 10px; color: var(--primary-color); }
+.card-desc { font-size: 0.95rem; color: #666; line-height: 1.5; margin-bottom: 20px; }
+.btn-view { display: inline-block; color: var(--accent-color); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: var(--transition); }
+.btn-view:hover { letter-spacing: 1px; color: var(--primary-color); }
+
+/* =========================================
+   7. VIDEO
+   ========================================= */
+.video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 20px; box-shadow: 0 20px 40px rgba(55, 71, 133, 0.15); background-color: #000; margin-bottom: 30px; border: 5px solid var(--white); }
+.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.video-info { background-color: var(--white); padding: 30px; border-radius: 20px; box-shadow: 0 5px 15px rgba(55, 71, 133, 0.05); text-align: left; margin-bottom: 50px; }
+.video-title { font-size: 1.5rem; color: var(--primary-color); margin-bottom: 15px; display: flex; align-items: center; }
+.video-tag { background-color: var(--secondary-color); color: var(--primary-color); font-size: 0.8rem; padding: 3px 10px; border-radius: 15px; margin-left: 15px; font-weight: 600; text-transform: uppercase; }
+.video-desc { color: #555; line-height: 1.7; }
+
+/* =========================================
+   8. CONTACT FORM
+   ========================================= */
+.contact-info { padding-right: 20px; }
+.info-item { display: flex; align-items: center; margin-bottom: 20px; }
+.icon-box { width: 45px; height: 45px; background-color: var(--white); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 15px; box-shadow: 0 5px 15px rgba(55, 71, 133, 0.1); font-size: 1.2rem; color: var(--accent-color); }
+.form-wrapper { background-color: var(--white); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(55, 71, 133, 0.1); border-top: 5px solid var(--secondary-color); }
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--primary-color); font-size: 0.9rem; }
+input, textarea { width: 100%; padding: 12px 15px; border: 2px solid #eee; border-radius: 10px; font-size: 1rem; font-family: inherit; transition: var(--transition); background-color: #fafafa; }
+input:focus, textarea:focus { outline: none; border-color: var(--accent-color); background-color: var(--white); }
+textarea { resize: vertical; min-height: 120px; }
+.btn-submit { width: 100%; padding: 12px; background-color: var(--primary-color); color: var(--white); border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+.btn-submit:hover { background-color: var(--accent-color); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(247, 108, 108, 0.3); }
+
+/* =========================================
+   9. FOOTER
+   ========================================= */
+/* Homepage Footer */
+footer { background-color: var(--primary-color); color: var(--white); padding: 30px 8%; margin-top: auto; }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; max-width: 1200px; margin: 0 auto; }
+.footer-logo { font-size: 1.2rem; font-weight: 700; } .footer-logo span { color: var(--accent-color); }
+.social-links { display: flex; gap: 20px; } .social-links a { color: var(--white); text-decoration: none; font-size: 0.95rem; }
+
+/* Simple Footer */
+.pages-footer { background-color: transparent; text-align: center; padding: 20px; margin-top: auto; color: var(--primary-color); font-size: 0.85rem; opacity: 0.6; }
+
+/* Animations */
+@keyframes slideLeft { 0% { opacity: 0; transform: translateX(-50px); } 100% { opacity: 1; transform: translateX(0); } }
+@keyframes zoomIn { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes blobFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-20px) scale(1.05); } }
+@keyframes blink { 50% { border-color: transparent; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Responsive */
+@media (max-width: 900px) { h1 { font-size: 2.8rem; } .hero { padding: 0 4%; } }
+@media (max-width: 768px) {
+    .hero { flex-direction: column-reverse; height: auto; padding: 50px 0; text-align: center; }
+    .hero-text, .hero-image { flex-basis: 100%; } .hero-image { margin-bottom: 40px; }
+    .nav-links { display: none; }
+    .container, .biodata-layout, .contact-layout { grid-template-columns: 1fr; }
+    .contact-info { text-align: center; padding: 0; } .info-item { justify-content: center; }
+    .footer-content { flex-direction: column; text-align: center; }
+}
+/* =========================================
+   SIDEBAR & ANIMATION BOX STYLES
+   ========================================= */
+
+/* Wrapper to stack Profile Card and Animation Card vertically in the left column */
+.sidebar-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Gap between the Profile Card and Animation Card */
+}
+
+/* The New Separate Animation Card */
+.animation-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(55, 71, 133, 0.1);
+}
+
+/* The Square Box inside the card */
+.square-box {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Makes it a perfect square */
+    background-color: #f9f9f9;
+    border: 2px dashed #e0e0e0;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Optional: If you use an iframe, this makes it fit the box perfectly */
+.square-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Update this specific block in your style.css */
+.video-wrapper iframe, 
+.video-wrapper video,
+.video-wrapper img {  /* <--- ADDED THIS LINE */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    object-fit: cover; /* Ensures the GIF fills the rectangle without stretching */
+}
+
+.social-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.5rem; /* Increased from 0.95rem to make logos visible */
+    transition: var(--transition);
+    display: flex;     /* Helps align the icon nicely */
+    align-items: center;
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio | Contact Me</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">My<span>Portfolio</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="biodata.html">My Biodata</a></li>
+            <li><a href="portfolio.html">My Portfolio</a></li>
+            <li><a href="video.html">My Video</a></li>
+        </ul>
+        <a href="comments.html" class="btn-contact">Contact Me</a>
+    </nav>
+
+    <div class="container contact-layout">
+        
+        <div class="contact-info">
+            <header class="page-header" style="text-align: left;">
+                <h1>Let's Connect!</h1>
+                <p>
+                    I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+                    Feel free to leave a comment or drop me a message below.
+                </p>
+            </header>
+
+            <div class="info-item">
+                <div class="icon-box">✉</div>
+                <div>
+                    <strong>Email Me</strong><br>
+                    <span style="color: #666;">sselestica@gmail.com</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="icon-box">📍</div>
+                <div>
+                    <strong>Location</strong><br>
+                    <span style="color: #666;">Labuan, Malaysia</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-wrapper">
+            <form action="#" onsubmit="alert('Thank you for your message!'); this.reset(); return false;">
+                
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Comments / Message</label>
+                    <textarea id="message" name="message" placeholder="What's on your mind?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer class="pages-footer">
+        <p>&copy; 2025 Sherry Selestica George. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
